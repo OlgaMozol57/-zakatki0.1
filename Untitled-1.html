@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ольга — помогу закатать овощи | Приморско-Ахтарск</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: #fdf6ec;
+    color: #3a2e1f;
+    line-height: 1.7;
+    font-size: 20px;
+    position: relative;
+  }
+
+  /* Фоновый узор из овощей — спокойный, неподвижный */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.20;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560'%3E%3Ctext x='20' y='120' font-size='110'%3E🍅%3C/text%3E%3Ctext x='320' y='80' font-size='100'%3E🥒%3C/text%3E%3Ctext x='170' y='280' font-size='96'%3E🌿%3C/text%3E%3Ctext x='420' y='320' font-size='104'%3E🧄%3C/text%3E%3Ctext x='50' y='460' font-size='100'%3E🧅%3C/text%3E%3Ctext x='300' y='520' font-size='94'%3E🌱%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 560px 560px;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    background: transparent;
+  }
+
+  /* Помидор — без резкого круга, с мягким свечением */
+  .logo {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 130px;
+    line-height: 1;
+    background: transparent;
+    background-image: radial-gradient(circle, rgba(232, 176, 75, 0.35) 0%, rgba(232, 176, 75, 0.15) 45%, rgba(232, 176, 75, 0) 75%);
+    border: none;
+    box-shadow: none;
+  }
+
+  h1 {
+    font-size: 32px;
+    color: #7a4a1e;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 22px;
+    color: #8a6a4a;
+    font-style: italic;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.93);
+    border-radius: 16px;
+    padding: 30px;
+    margin: 25px 0;
+    box-shadow: 0 2px 12px rgba(122, 74, 30, 0.08);
+    border-left: 6px solid #e8b04b;
+  }
+
+  h2 {
+    font-size: 26px;
+    color: #7a4a1e;
+    margin-bottom: 18px;
+  }
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  li {
+    padding: 10px 0 10px 40px;
+    position: relative;
+    font-size: 20px;
+  }
+
+  li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 28px;
+    height: 28px;
+    background: #e8f5e0;
+    color: #4a8a2e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  li.no::before {
+    content: "✕";
+    background: #fde8e8;
+    color: #c0392b;
+  }
+
+  .highlight {
+    background: rgba(255,243,214,0.93);
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin: 15px 0;
+    font-size: 20px;
+  }
+
+  .highlight strong {
+    color: #7a4a1e;
+  }
+
+  .price-box {
+    background: linear-gradient(135deg, rgba(255,249,240,0.95) 0%, rgba(255,233,199,0.95) 100%);
+    border: 2px dashed #e8b04b;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  .price-box .big {
+    font-size: 40px;
+    color: #7a4a1e;
+    font-weight: bold;
+  }
+
+  .contact {
+    background: rgba(122, 74, 30, 0.96);
+    color: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    margin: 30px 0;
+  }
+
+  .contact h2 {
+    color: #ffd98a;
+  }
+
+  .contact .phone {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 15px 0;
+    letter-spacing: 1px;
+  }
+
+  .contact .phone a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .contact .note {
+    font-size: 18px;
+    opacity: 0.9;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    color: #9a8a7a;
+    background: rgba(253,246,236,0.85);
+    border-radius: 12px;
+  }
+
+  .messengers {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .whatsapp-btn,
+  .ok-btn,
+  .vk-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 30px;
+    text-decoration: none;
+    color: #fff;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .whatsapp-btn {
+    background: #25D366;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+  }
+  .whatsapp-btn:hover {
+    background: #1da851;
+    transform: translateY(-2px);
+  }
+
+  .ok-btn {
+    background: #EE8208;
+    box-shadow: 0 4px 12px rgba(238, 130, 8, 0.4);
+  }
+  .ok-btn:hover {
+    background: #d16f00;
+    transform: translateY(-2px);
+  }
+
+  .vk-btn {
+    background: #0077FF;
+    box-shadow: 0 4px 12px rgba(0, 119, 255, 0.4);
+  }
+  .vk-btn:hover {
+    background: #0066d6;
+    transform: translateY(-2px);
+  }
+
+  .header-wa {
+    margin-top: 22px;
+    padding: 12px 26px;
+    font-size: 18px;
+  }
+
+  @media (max-width: 600px) {
+    body { font-size: 18px; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 22px; }
+    .card { padding: 22px; }
+    .contact .phone { font-size: 26px; }
+
+    .logo {
+      width: 190px;
+      height: 190px;
+      font-size: 100px;
+    }
+
+    .whatsapp-btn,
+    .ok-btn,
+    .vk-btn {
+      font-size: 18px;
+      padding: 12px 24px;
+    }
+    .header-wa {
+      font-size: 16px;
+      padding: 10px 20px;
+    }
+    .messengers { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo">🍅</div>
+
+    <h1>Помогу закатать ваши овощи</h1>
+    <p class="subtitle">Приду к вам домой • Работаю с вашими продуктами</p>
+
+    <a class="whatsapp-btn header-wa" href="https://wa.me/79528458449" target="_blank" rel="noopener">
+      Написать в WhatsApp
+    </a>
+  </header>
+
+  <div class="card">
+    <h2>Кто я и зачем я здесь</h2>
+    <p>Здравствуйте! Меня зовут <strong>Ольга</strong>. Я живу в Приморско-Ахтарске и помогаю пожилым людям закатывать овощи и фрукты на зиму.</p>
+    <p style="margin-top: 15px;">Я знаю, как тяжело стоять у плиты, поднимать банки с кипятком, следить за стерилизацией. Поэтому я прихожу к вам домой и делаю эту работу за вас — аккуратно, по всем правилам, как учили наши бабушки.</p>
+  </div>
+
+  <div class="card">
+    <h2>Что я делаю</h2>
+    <ul>
+      <li>Мою и стерилизую банки</li>
+      <li>Укладываю ваши овощи и фрукты в банки</li>
+      <li>Готовлю рассол или маринад по вашему рецепту</li>
+      <li>Заливаю и закатываю крышками</li>
+      <li>Проверяю, чтобы всё было закрыто плотно</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Что я НЕ делаю</h2>
+    <ul>
+      <li class="no">Не покупаю овощи и фрукты — они ваши</li>
+      <li class="no">Не покупаю соль, сахар, специи, уксус — всё ваше</li>
+      <li class="no">Не приношу свои банки и крышки — банки ваши</li>
+      <li class="no">Не отвечаю за то, что банка взорвётся или помутнеет — это зависит от качества продуктов и банок</li>
+    </ul>
+  </div>
+
+  <div class="highlight">
+    <strong>Важно:</strong> я отвечаю только за то, как я закатала банку. Качество овощей, банок и крышек — это то, что вы предоставляете сами. Я всегда проверяю банки перед работой и скажу вам, если вижу трещину или скол.
+  </div>
+
+  <div class="card">
+    <h2>Сколько это стоит</h2>
+    <div class="price-box">
+      <p style="font-size: 18px; color: #8a6a4a;">За одну банку:</p>
+      <p class="big">25 ₽ <span style="font-size: 22px;">— 1 литр</span></p>
+      <p style="margin: 10px 0; font-size: 20px;">45 ₽ — 3 литра</p>
+      <p style="font-size: 16px; color: #8a6a4a; margin-top: 15px;">Точная цена зависит от объёма и количества банок. Договоримся при встрече.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Как это происходит</h2>
+    <ul>
+      <li>Вы звоните мне и говорите, сколько банок и когда удобно</li>
+      <li>Я прихожу в назначенное время со своим закаточным ключом (если нужно)</li>
+      <li>Мы вместе смотрим, всё ли готово: овощи, банки, специи</li>
+      <li>Я работаю, а вы отдыхаете или занимаетесь своими делами</li>
+      <li>После работы вы проверяете банки и рассчитываетесь</li>
+    </ul>
+  </div>
+
+  <div class="contact">
+    <h2>Позвоните или напишите мне</h2>
+    <p class="phone"><a href="tel:+79528458449">8 952 845-84-49</a></p>
+    <p class="note">Звоните с 9:00 до 19:00<br>Приморско-Ахтарск и рядом</p>
+    <div class="messengers">
+      <a class="whatsapp-btn" href="https://wa.me/79528458449" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="ok-btn" href="https://ok.ru/" target="_blank" rel="noopener">Одноклассники</a>
+      <a class="vk-btn" href="https://vk.com/" target="_blank" rel="noopener">ВКонтакте</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>Самозанятая • Работаю официально, выдаю чек</p>
+    <p style="margin-top: 8px;">© Ольга, 2025–2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
